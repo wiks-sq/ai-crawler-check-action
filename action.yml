@@ -1,0 +1,34 @@
+name: 'AI Crawler Readiness Check'
+description: 'CI check for AI crawler access: robots.txt rules for GPTBot, ClaudeBot, PerplexityBot etc., llms.txt validity and broken links, noai/noindex meta and X-Robots-Tag.'
+author: 'wiks-sq'
+branding:
+  icon: 'search'
+  color: 'blue'
+inputs:
+  urls:
+    description: 'Site URLs or hosts to check, one per line or comma-separated (https:// assumed)'
+    required: true
+  bots:
+    description: 'AI crawler user-agents to test against robots.txt (comma-separated)'
+    default: 'GPTBot,OAI-SearchBot,ChatGPT-User,ClaudeBot,Claude-User,Claude-SearchBot,PerplexityBot,Google-Extended,Applebot-Extended,CCBot'
+  expect:
+    description: '"allow" fails when a listed bot is blocked from the homepage; "block" fails when it is allowed'
+    default: 'allow'
+  ignore-bots:
+    description: 'Bots to skip (comma-separated), e.g. CCBot if you block training crawlers on purpose'
+    default: ''
+  require-llms-txt:
+    description: 'true = missing /llms.txt fails, false = only a notice. A present but invalid file always fails.'
+    default: 'false'
+  check-llms-links:
+    description: 'Max number of links in llms.txt to probe for 404s (0 disables)'
+    default: '20'
+  fail-on-warning:
+    description: 'Treat warnings as failures (true/false)'
+    default: 'false'
+outputs:
+  result:
+    description: 'JSON report of all checks'
+runs:
+  using: 'node20'
+  main: 'index.js'

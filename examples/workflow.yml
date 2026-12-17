@@ -1,0 +1,15 @@
+name: ai-crawler-check
+on:
+  push:
+  schedule: [{ cron: '0 6 * * 1' }]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+        uses: wiks-sq/ai-crawler-check-action@v1
+        with:
+          urls: |
+            https://siteready.marginnotes.me
+            https://github.com
+          ignore-bots: CCBot
