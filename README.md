@@ -74,3 +74,7 @@ Checks only what is publicly served: the homepage rule set, not every path; CDN/
 Free web checkers and the SiteReady MCP server (headers, TLS, redirects, mail DNS, AI crawlers): https://siteready.marginnotes.me · https://gigs.marginnotes.me/tools/ · sibling action: [site-health-action](https://github.com/wiks-sq/site-health-action)
 
 MIT licensed.
+
+---
+
+Free and open source. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/wikssq) ☕
